@@ -1,0 +1,15 @@
+{
+  "player": {
+    "gold": 100,
+    "ship_name": "Ласточка"
+  },
+  "location": {
+    "city": "Марсель"
+  },
+  "time": {
+    "day": 1
+  },
+  "flags": {
+    "tutorial_seen": true
+  }
+}
