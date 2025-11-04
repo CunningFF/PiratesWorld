@@ -54,6 +54,10 @@ def default_world(user_id: int | None = None) -> Dict[str, Any]:
         "location": {
             "city": "marseille",
         },
+        "player_state": {
+            "location": "city",  # city | port | ship | hold | market
+            "tod": "",            # morning | day | night (рассчитывается на лету)
+        },
         "time": {
             "day": 1,
         },
@@ -63,4 +67,3 @@ def default_world(user_id: int | None = None) -> Dict[str, Any]:
         "markets": {},
         "ui_state": {},
     }
-
