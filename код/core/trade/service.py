@@ -88,6 +88,9 @@ def quote_sell(world: Dict, port_key: str, good_key: str, qty: int) -> Tuple[flo
 
 
 def do_buy(world: Dict, port_key: str, good_key: str, qty: int) -> Tuple[Optional[str], int, int, float]:
+    # Клэмпим количество на случай расхождения с котировкой
+    offer = world["markets"][port_key]["offers"][good_key]
+    qty = min(qty, offer["stock"])
     price_unit, subtotal, fees, err = quote_buy(world, port_key, good_key, qty)
     if err:
         return err, 0, 0, 0.0
@@ -135,4 +138,3 @@ def do_sell(world: Dict, port_key: str, good_key: str, qty: int) -> Tuple[Option
     world["markets"][port_key]["offers"][good_key]["stock"] += qty
     player["gold"] += total_gain
     return None, total_gain, math.floor(fees), price_unit
-
