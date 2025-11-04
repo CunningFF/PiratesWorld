@@ -12,7 +12,7 @@ logger = logging.getLogger("pirate_bot")
 def _faction_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("Французское королевство — старт в Марселе", callback_data="faction_pick:france")],
-        [InlineKeyboardButton("Греческие полисы — старт в Афинах", callback_data="faction_pick:greece")],
+        [InlineKeyboardButton("Греческие полисы — старт на Родосе", callback_data="faction_pick:greece")],
         [InlineKeyboardButton("Османская империя — старт в Стамбуле", callback_data="faction_pick:ottoman")],
     ])
 
@@ -28,7 +28,7 @@ async def start_entry(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "<b>Добро пожаловать в PiratesWorld</b>\n\n"
         "Выберите исходную фракцию (это влияет на стартовый город и небольшие бонусы):\n\n"
         "• Французское королевство — Марсель\n"
-        "• Греческие полисы — Афины\n"
+        "• Греческие полисы — Родос\n"
         "• Османская империя — Стамбул"
     )
     await update.message.reply_text(text, reply_markup=_faction_keyboard())
