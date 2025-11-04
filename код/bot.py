@@ -12,7 +12,7 @@ from core.logging_setup import setup_logging
 from core.callbacks import FACTION_PICK_PREFIX
 
 from handlers.faction import start_entry, handle_faction_pick
-from handlers.menu import on_menu_click
+from handlers.menu import on_menu_click, show_main_menu
 from handlers.ping import ping
 from handlers.dev import dev_reset
 from handlers import market as market_handlers
@@ -84,7 +84,8 @@ def main():
     app.add_handler(CallbackQueryHandler(market_handlers.adjust_qty_sell, pattern=r"^MARKET_QTY_SELL:"))
     app.add_handler(CallbackQueryHandler(market_handlers.confirm_buy, pattern=r"^MARKET_CONFIRM_BUY:"))
     app.add_handler(CallbackQueryHandler(market_handlers.confirm_sell, pattern=r"^MARKET_CONFIRM_SELL:"))
-    app.add_handler(CallbackQueryHandler(market_handlers.back_to_main, pattern=r"^BACK_MAIN_MENU$"))
+    # Назад в главный экран города
+    app.add_handler(CallbackQueryHandler(show_main_menu, pattern=r"^BACK_MAIN_MENU$"))
 
     app.run_polling()
 

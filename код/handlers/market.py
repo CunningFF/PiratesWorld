@@ -12,7 +12,6 @@ from core.storage import load_world, save_world
 from ui.market_keyboards import root_kb, list_kb, qty_kb, inv_list_kb
 from core.trade.pricing import tax_for_faction
 from core.texts import market_intro
-from handlers.menu import show_main_menu
 
 
 def _current_port_key(context: ContextTypes.DEFAULT_TYPE) -> str:
@@ -233,6 +232,4 @@ async def confirm_sell(update: Update, context: ContextTypes.DEFAULT_TYPE):
     save_world(uid, world)
 
 
-async def back_to_main(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await show_main_menu(update, context)
-
+# back_to_main убран — навигация в главное меню регистрируется напрямую в bot.py
