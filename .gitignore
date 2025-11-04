@@ -30,3 +30,7 @@ logs/
 
 # Node (если когда-то появится фронтенд)
 node_modules/
+
+# Runtime data (game saves)
+data/
+data/worlds/

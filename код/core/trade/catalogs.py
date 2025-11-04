@@ -1,9 +1,9 @@
 # Catalogs and constants for trading
 
 PORTS = {
-  "marseille": {"title": "Марсель",  "faction": "fr", "traits": ["вино", "низкая_пошлина"]},
-  "istanbul":  {"title": "Стамбул",  "faction": "ot", "traits": ["пряности", "высокая_пошлина"]},
-  "rhodes":    {"title": "Родос",    "faction": "gr", "traits": ["оливы", "ремесло"]},
+  "marseille": {"title": "Марсель",  "faction": "fr"},
+  "istanbul":  {"title": "Стамбул",  "faction": "ot"},
+  "rhodes":    {"title": "Родос",    "faction": "gr"},
 }
 
 GOODS = {
@@ -21,16 +21,9 @@ GOODS = {
   "tools":   {"title": "Инструменты",       "unit": "ящик",    "base_price": 110, "volume": 1, "perishable": False},
 }
 
-GRAPH = {
-  "marseille": [{"dst": "istanbul"}, {"dst": "rhodes"}],
-  "istanbul":  [{"dst": "marseille"}, {"dst": "rhodes"}],
-  "rhodes":    [{"dst": "marseille"}, {"dst": "istanbul"}],
-}
-
 FACTION_TAX = {"fr": 0.05, "ot": 0.08, "gr": 0.06}
 MARKET_RESET_HOUR_MSK = 3
 PRICE_DRIFT_DAY = (0.02, 0.05)   # ±2..5% к base_price раз в сутки
 BASE_STOCK_MAJOR = (40, 70)      # проценты от нормы
 BASE_STOCK_OTHER = (15, 35)
 SLIP_ALPHA = 0.25                # чувствительность цены к объёму
-
